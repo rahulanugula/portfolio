@@ -1,20 +1,26 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { TypeAnimation } from 'react-type-animation';
 import { motion } from 'framer-motion';
-import Particles from "react-tsparticles";
-import { loadSlim } from "tsparticles-slim";
+import Particles, { initParticlesEngine } from "@tsparticles/react";
+import { loadSlim } from "@tsparticles/slim";
 import './Hero.css';
 
 const Hero = () => {
-  const particlesInit = useCallback(async engine => {
-    await loadSlim(engine);
+  const [init, setInit] = useState(false);
+
+  useEffect(() => {
+    initParticlesEngine(async (engine) => {
+      await loadSlim(engine);
+    }).then(() => {
+      setInit(true);
+    });
   }, []);
 
   return (
     <section id="home" className="hero-section">
-      <Particles
-        id="tsparticles"
-        init={particlesInit}
+      {init && (
+        <Particles
+          id="tsparticles"
         options={{
           background: {
             color: {
@@ -86,6 +92,7 @@ const Hero = () => {
         }}
         className="particles-bg"
       />
+      )}
 
       <div className="container hero-container">
         <motion.div 
